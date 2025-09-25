@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>   
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SLUview - Mini yelp</title>
+    <link rel="stylesheet" href="slu.css">
+</head> 
+
+<body>
+    <header class="topbar">
+        <nav class="nav">
+            <strong class="brand">SLUview</strong>
+            <ul class="nav-links">
+                <li><a href="#filters">Filters</a></li>
+                <li><a href="#featured">Featured</a></li>
+                <li><a href="#reviews">Reviews</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="grid">
+        <!-- Column A filters , styled-->
+         <aside id="filters" class="panel">
+            <h2>Filters</h2>
+            <label class="field">
+                <span>Category</span>
+                <select>
+                    <option>All</option>
+                    <option>Coffee &amp; Tea</option>
+                    <option>Restaurants</option>
+                    <option>Hotels</option>
+                </select>
+            </label>
+            <label class="field">
+                <span>Price</span>
+                <select>
+                    <option>$</option><option>$$</option><option>$$$</option><option>$$$$</option>
+                </select>
+            </label>
+            <label class="field">
+                <span>Min Rating</span>
+                <select>
+                    <input type="'number" min="1" max="5" step="0.1" value="4"> 
+                </select>    
+            </label>
+            <p class="hint"> Filters are just for UI purpose.</p>    
+         </aside>
+
+         <!-- Column B: Featured Business-->
+          <section id="featured" class="panel">
+            <h2>Featured Business</h2>
+            <article class="card">
+                <h3>Coffee House A</h3>
+                <p class="meta">Coffee &amp; Tea · St. Louis, MO · $$ · ★ 4.5</p>
+                <p>Neighborhood spot with pour-over and pastries.</p>
+            </article>
+
+
+            <article class="card">
+                <h3>City Bistro</h3>
+                <p class="meta">Restaurant · St. Louis, MO · $$$ · ★ 4.2</p>
+                <p>Seasonal menu with local ingredients and a great patio.</p>
+              </article>
+        
+              <article class="card">
+                <h3>Riverfront Hotel</h3>
+                <p class="meta">Hotel · St. Louis, MO · $$$ · ★ 4.1</p>
+                <p>Modern rooms, Mississippi views, and free breakfast.</p>
+              </article>
+
+          </section>
+
+
+
+          <!-- Column C: Latest reviews (loaded dynamically) -->
+        <section id="reviews" class="panel">
+            <h2>Latest Reviews</h2>
+            <div id="reviews-container" class="stack" aria-live="polite"></div>
+        </section>
+
+    </main>
+
+    <footer class="footer">© 2025 SLUview (class project)</footer>
+
+    <script>
+      //  load reviews dynamically from data.json
+      fetch("data.json")
+        .then(r => r.json())
+        .then(reviews => {
+          const box = document.getElementById("reviews-container");
+          box.innerHTML = "";
+          reviews.forEach(rv => {
+            const el = document.createElement("article");
+            el.className = "card";
+            el.innerHTML = `
+              <p class="review-head">
+                <strong>${rv.reviewer}</strong> · ★ ${rv.rating} · <time>${rv.date}</time>
+              </p>
+              <p>${rv.text}</p>
+            `;
+            box.appendChild(el);
+          });
+        })
+        .catch(() => {
+          document.getElementById("reviews-container").innerHTML =
+            "<p>Could not load data.json</p>";
+        });
+    </script>
+
+</body>
+
+</html>
